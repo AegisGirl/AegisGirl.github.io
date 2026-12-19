@@ -28,7 +28,7 @@
   }
 
   // Ein Tag: der Film wechselt mit dem Abschnitt
-  const buehne = document.getElementById('buehne'), stunden = [...document.querySelectorAll('.stunden li')];
+  const buehne = document.getElementById('buehne'), stunden = [...document.querySelectorAll('.tag .stunden li')];
   stunden.forEach((li, i) => { const v = film(li.dataset.zeigt); if (!i) { v.classList.add('da'); li.classList.add('da'); } buehne.append(v); });
   const uhr = new IntersectionObserver(e => e.forEach(x => {
     if (!x.isIntersecting) return;
@@ -36,6 +36,17 @@
     alle();
   }), { rootMargin: matchMedia('(max-width:820px)').matches ? '-66% 0px -33% 0px' : '-50% 0px -49% 0px' });
   stunden.forEach(li => uhr.observe(li));
+
+  // Unter der Haube: der Chip in 3D. Wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
+  const chip = document.getElementById('chip'), schichten = [...document.querySelectorAll('.schichten li')];
+  const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schichten.forEach(li => li.classList.toggle('da', li === x.target)); }),
+    { rootMargin: matchMedia('(max-width:820px)').matches ? '-73% 0px -26% 0px' : '-50% 0px -49% 0px' });
+  schichten.forEach(li => lese.observe(li)); schichten[0].classList.add('da');
+  const naehe = new IntersectionObserver(e => {
+    if (!e[0].isIntersecting) return; naehe.disconnect();
+    import('./chip.js?v=3').then(m => m.starten(chip, schichten, () => still)).catch(() => chip.classList.add('leer'));
+  }, { rootMargin: '1200px' });
+  naehe.observe(chip);
 
   // Gefuehle
   const gesicht = document.getElementById('gesicht'), launen = [...document.querySelectorAll('[data-laune]')];
