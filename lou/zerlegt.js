@@ -2,7 +2,7 @@
 // gebaut aus einem freigestellten Bild und einer Tiefenkarte (bilder/lou-kopf*.png, bilder/lou-ganz*.png).
 import * as THREE from './three/three.module.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
-import { deckel, sockel } from './chip.js?v=4';
+import { deckel, sockel } from './chip.js?v=5';
 
 const glatt = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const misch = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new THREE.Vector3(x, y, z);

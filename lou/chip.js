@@ -42,7 +42,7 @@ export function deckel() {
   const t = leinwand(1024, (c, n) => {
     c.clearRect(0, 0, n, n); c.fillStyle = 'rgba(28,18,10,.86)'; c.textAlign = 'center';
     c.font = '800 250px "Segoe UI",system-ui,sans-serif'; c.fillText('LOU', n / 2, n * .56);
-    c.font = '600 46px "Segoe UI",system-ui,sans-serif'; c.fillText('GEDÄCHTNIS', n / 2, n * .66);
+    c.font = '600 46px "Segoe UI",system-ui,sans-serif'; c.fillText(document.documentElement.lang === 'en' ? 'MEMORY' : 'GEDÄCHTNIS', n / 2, n * .66);
     c.beginPath(); c.moveTo(n * .06, n * .94); c.lineTo(n * .13, n * .94); c.lineTo(n * .06, n * .87); c.fill();
   });
   const s = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshStandardMaterial({ map: t, metalness: .6, roughness: .6, transparent: true }));
@@ -55,8 +55,8 @@ function suchwege() {
   const hell = 'rgba(255,200,140,.36)';
   const muster = [
     (c, n) => {
-      c.font = '600 40px "Segoe UI",sans-serif'; const w = ['Urlaub', 'Tanz', 'Meer', 'Regen', 'Spiel', 'Nacht', 'Freund', 'Haus'];
-      for (let y = 0; y < 9; y++) { let x = 26; while (x < n - 130) { const s = w[Math.floor(r() * 8)]; c.fillStyle = s === 'Meer' ? BERNSTEIN : hell; c.fillText(s, x, 72 + y * 54); x += c.measureText(s).width + 24; } }
+      c.font = '600 40px "Segoe UI",sans-serif'; const w = document.documentElement.lang === 'en' ? ['vacation', 'dance', 'sea', 'rain', 'game', 'night', 'friend', 'house'] : ['Urlaub', 'Tanz', 'Meer', 'Regen', 'Spiel', 'Nacht', 'Freund', 'Haus'];
+      for (let y = 0; y < 9; y++) { let x = 26; while (x < n - 130) { const s = w[Math.floor(r() * 8)]; c.fillStyle = s === w[2] ? BERNSTEIN : hell; c.fillText(s, x, 72 + y * 54); x += c.measureText(s).width + 24; } }
     },
     (c, n) => {
       const p = [...Array(70)].map(() => [30 + r() * (n - 60), 30 + r() * (n - 60)]); c.strokeStyle = 'rgba(255,179,92,.3)'; c.lineWidth = 2;

@@ -1,11 +1,12 @@
 // Die Messung: jeder Punkt ist eine echte Frage aus dem Test. Vier Durchgaenge, dieselben 214 Fragen.
-import { FRAGEN, ARTEN } from './messung-daten.js?v=1';
+import { FRAGEN, ARTEN as ARTEN_DE } from './messung-daten.js?v=1';
+const EN = document.documentElement.lang === 'en', ARTEN = EN ? ['Who|said it?', 'What was|decided?', 'True for all|or just one?'] : ARTEN_DE;
 const AN = [255, 179, 92], AUS = [74, 64, 55], TEXT = '#f3ece2', LEISE = '#b1a597';
 const weich = t => t * t * (3 - 2 * t);
 // Schritt -> welcher Durchgang leuchtet (Bit 0 ohne, 1 einfache Suche, 2 voller Suchweg) und welche Anordnung
-const PLAN = [{ bit: -1, form: 'platte' }, { bit: 0, form: 'fuell', name: 'ohne Gedächtnis' }, { bit: 1, form: 'fuell', name: 'einfache Suche' }, { bit: 2, form: 'fuell', name: 'voller Suchweg' }, { bit: 2, form: 'arten' }, { bit: 2, form: 'platte' }];
+const PLAN = [{ bit: -1, form: 'platte' }, { bit: 0, form: 'fuell', name: EN ? 'no memory' : 'ohne Gedächtnis' }, { bit: 1, form: 'fuell', name: EN ? 'simple search' : 'einfache Suche' }, { bit: 2, form: 'fuell', name: EN ? 'full search' : 'voller Suchweg' }, { bit: 2, form: 'arten' }, { bit: 2, form: 'platte' }];
 const hat = (f, bit) => bit >= 0 && (f[1] >> bit & 1) === 1;
-const prozent = (a, b) => (100 * a / b).toFixed(1).replace('.', ',') + ' %';
+const prozent = (a, b) => EN ? (100 * a / b).toFixed(1) + '%' : (100 * a / b).toFixed(1).replace('.', ',') + ' %';
 
 export function starten(kasten, schritte, still) {
   const c = document.createElement('canvas'), x = c.getContext('2d'); kasten.append(c);
@@ -58,7 +59,7 @@ export function starten(kasten, schritte, still) {
     zahl = vzahl + ((plan.bit < 0 ? 0 : summe(plan.bit)) - vzahl) * weich(ganz);
     const l = g.schmal ? 22 : g.links; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
     if (plan.form === 'fuell') {
-      x.fillStyle = TEXT; schrift(g.schmal ? 40 : Math.min(84, b * .12), 700); const w = Math.round(zahl) + ' richtig', oy = g.schmal ? 58 : Math.max(158, h * .21); x.fillText(w, l, oy);
+      x.fillStyle = TEXT; schrift(g.schmal ? 40 : Math.min(84, b * .12), 700); const w = Math.round(zahl) + (EN ? ' correct' : ' richtig'), oy = g.schmal ? 58 : Math.max(158, h * .21); x.fillText(w, l, oy);
       let frei = 1e9; const luft = g.schmal ? 37 : 52;
       for (let j = 1; j <= n; j++) {   // Pegelmarken bleiben stehen, damit man die Durchgaenge vergleichen kann
         const s = summe(PLAN[j].bit), y = g.unten - s / g.s * g.z, r = g.links + g.s * g.z, ty = Math.min(y, frei - luft), sicht = j < n ? 1 : weich(Math.max(0, ganz * 2 - 1));
@@ -70,7 +71,7 @@ export function starten(kasten, schritte, still) {
       const o = plan.ort; x.globalAlpha = weich(Math.max(0, ganz * 2 - 1));
       ARTEN.forEach((name, a) => {
         const f = FRAGEN.filter(q => q[0] === a), s = f.filter(q => hat(q, 2)).length, px = o.l + a * o.sp, hoch = Math.ceil(f.length / o.s) * o.z;
-        x.fillStyle = TEXT; schrift(g.schmal ? 22 : 34, 700); x.fillText(Math.round(100 * s / f.length) + ' %', px, o.un - hoch - 14);
+        x.fillStyle = TEXT; schrift(g.schmal ? 22 : 34, 700); x.fillText(Math.round(100 * s / f.length) + (EN ? '%' : ' %'), px, o.un - hoch - 14);
         x.fillStyle = LEISE; schrift(g.schmal ? 13 : 17); name.split('|').forEach((z, i) => x.fillText(z, px, o.un + (g.schmal ? 17 : 26) + i * (g.schmal ? 15 : 21)));
       }); x.globalAlpha = 1;
     }

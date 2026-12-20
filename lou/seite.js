@@ -1,5 +1,16 @@
 (() => {
   'use strict';
+  const EN = document.documentElement.lang === 'en';
+  // Beim Umschalten der Sprache bleibt man an derselben Stelle: gemerkt wird der Abschnitt und wie weit man darin ist
+  const teile = () => [...document.querySelectorAll('main > section')];
+  document.querySelectorAll('.sprache a').forEach(a => a.addEventListener('click', () => {
+    const t = teile(), i = Math.max(0, t.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight * .4)), k = t[i].getBoundingClientRect();
+    try { sessionStorage.setItem('stelle', JSON.stringify([i, (innerHeight * .4 - k.top) / k.height])); } catch (e) {}
+  }));
+  try {
+    const m = JSON.parse(sessionStorage.getItem('stelle')); sessionStorage.removeItem('stelle');
+    if (m) { const los = () => { const s = teile()[m[0]], k = s.getBoundingClientRect(); scrollTo({ top: scrollY + k.top + m[1] * k.height - innerHeight * .4, behavior: 'instant' }); }; los(); addEventListener('load', los, { once: true }); }
+  } catch (e) {}
   const wenig = matchMedia('(prefers-reduced-motion: reduce)');
   const knopf = document.getElementById('ruhe');
   let still = wenig.matches;
@@ -38,7 +49,7 @@
   stunden.forEach(li => uhr.observe(li));
 
   // Kopf, Chip und Koerper in 3D. Jedes Bild wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
-  const bauen = { kopf: () => import('./zerlegt.js?v=5').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=5').then(m => m.koerper), flux: () => import('./zerlegt.js?v=5').then(m => m.flux), chip: () => import('./chip.js?v=4').then(m => m.starten), messung: () => import('./messung.js?v=1').then(m => m.starten) };
+  const bauen = { kopf: () => import('./zerlegt.js?v=6').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=6').then(m => m.koerper), flux: () => import('./zerlegt.js?v=6').then(m => m.flux), chip: () => import('./chip.js?v=5').then(m => m.starten), messung: () => import('./messung.js?v=2').then(m => m.starten) };
   document.querySelectorAll('[data-baut]').forEach(kasten => {
     const schritte = [...kasten.parentElement.querySelectorAll('.schichten li')];
     const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schritte.forEach(li => li.classList.toggle('da', li === x.target)); }),
@@ -46,7 +57,9 @@
     schritte.forEach(li => lese.observe(li)); schritte[0].classList.add('da');
     const naehe = new IntersectionObserver(e => {
       if (!e[0].isIntersecting) return; naehe.disconnect();
-      bauen[kasten.dataset.baut]().then(los => los(kasten, schritte, () => still)).catch(() => kasten.classList.add('leer'));
+      const holen = bauen[kasten.dataset.baut];   // reisst die Verbindung ab, gibt es einen zweiten Versuch
+      const bau = () => holen().then(los => los(kasten, schritte, () => still));
+      bau().catch(() => new Promise(w => setTimeout(w, 2500)).then(() => { kasten.querySelectorAll('canvas').forEach(c => c.remove()); return bau(); })).catch(() => kasten.classList.add('leer'));
     }, { rootMargin: '1200px' });
     naehe.observe(kasten);
   });
@@ -59,7 +72,7 @@
     let neu = gesicht.querySelector('[data-film="' + name + '"]');
     if (!neu) { neu = film(name); gesicht.append(neu); blick.observe(neu); neu.offsetWidth; }
     gesicht.querySelectorAll('video').forEach(v => { v.classList.toggle('da', v === neu); v.setAttribute('aria-hidden', v !== neu); });
-    neu.setAttribute('aria-label', 'Lous Gesicht, ' + b.textContent);
+    neu.setAttribute('aria-label', (EN ? 'Lou\'s face, ' : 'Lous Gesicht, ') + b.textContent);
     alle();
   }));
 
@@ -67,7 +80,7 @@
   const kopf = document.querySelector('header');
   new IntersectionObserver(e => kopf.classList.toggle('fest', !e[0].isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(document.getElementById('oben'));
 
-  function zeigen() { knopf.setAttribute('aria-pressed', still); knopf.textContent = still ? 'Bewegung starten' : 'Bewegung anhalten'; alle(); }
+  function zeigen() { knopf.setAttribute('aria-pressed', still); knopf.textContent = EN ? (still ? 'Start motion' : 'Pause motion') : (still ? 'Bewegung starten' : 'Bewegung anhalten'); alle(); }
   knopf.addEventListener('click', () => { still = !still; zeigen(); });
   wenig.addEventListener('change', () => { still = wenig.matches; zeigen(); });
   document.querySelectorAll('video').forEach(v => blick.observe(v));
