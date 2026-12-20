@@ -37,16 +37,19 @@
   }), { rootMargin: matchMedia('(max-width:820px)').matches ? '-66% 0px -33% 0px' : '-50% 0px -49% 0px' });
   stunden.forEach(li => uhr.observe(li));
 
-  // Unter der Haube: der Chip in 3D. Wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
-  const chip = document.getElementById('chip'), schichten = [...document.querySelectorAll('.schichten li')];
-  const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schichten.forEach(li => li.classList.toggle('da', li === x.target)); }),
-    { rootMargin: matchMedia('(max-width:820px)').matches ? '-73% 0px -26% 0px' : '-50% 0px -49% 0px' });
-  schichten.forEach(li => lese.observe(li)); schichten[0].classList.add('da');
-  const naehe = new IntersectionObserver(e => {
-    if (!e[0].isIntersecting) return; naehe.disconnect();
-    import('./chip.js?v=3').then(m => m.starten(chip, schichten, () => still)).catch(() => chip.classList.add('leer'));
-  }, { rootMargin: '1200px' });
-  naehe.observe(chip);
+  // Kopf, Chip und Koerper in 3D. Jedes Bild wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
+  const bauen = { kopf: () => import('./zerlegt.js?v=4').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=4').then(m => m.koerper), chip: () => import('./chip.js?v=4').then(m => m.starten) };
+  document.querySelectorAll('[data-baut]').forEach(kasten => {
+    const schritte = [...kasten.parentElement.querySelectorAll('.schichten li')];
+    const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schritte.forEach(li => li.classList.toggle('da', li === x.target)); }),
+      { rootMargin: matchMedia('(max-width:820px)').matches ? '-73% 0px -26% 0px' : '-50% 0px -49% 0px' });
+    schritte.forEach(li => lese.observe(li)); schritte[0].classList.add('da');
+    const naehe = new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return; naehe.disconnect();
+      bauen[kasten.dataset.baut]().then(los => los(kasten, schritte, () => still)).catch(() => kasten.classList.add('leer'));
+    }, { rootMargin: '1200px' });
+    naehe.observe(kasten);
+  });
 
   // Gefuehle
   const gesicht = document.getElementById('gesicht'), launen = [...document.querySelectorAll('[data-laune]')];

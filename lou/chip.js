@@ -35,7 +35,7 @@ function platte(b, h, farbe, male, opt = {}) {
   return g;
 }
 
-function deckel() {
+export function deckel() {
   const g = platte(4.9, .3, '#b39b80', null, { metall: 1, rau: .3 });
   const rand = new THREE.Mesh(new RoundedBoxGeometry(5.5, .16, 5.5, 3, .07), new THREE.MeshStandardMaterial({ color: '#9b8469', metalness: 1, roughness: .38 }));
   rand.position.y = -.17; g.add(rand);
@@ -174,7 +174,7 @@ function synapsen() {
   g.userData.lauf(0, .001); return g;
 }
 
-function sockel() {
+export function sockel() {
   const g = platte(7, .26, '#1a1513', (c, n) => {
     c.fillStyle = '#16110f'; c.fillRect(0, 0, n, n); bahnen(c, n, 190, 'rgba(255,179,92,.22)', 2.5); c.fillStyle = '#d99a4e';
     for (let i = 0; i < 34; i++) for (const b of [n * .035, n * .965]) { const a = n * (.035 + .93 * i / 33); c.fillRect(a - 8, b - 14, 16, 28); c.fillRect(b - 14, a - 8, 28, 16); }
