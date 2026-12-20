@@ -180,3 +180,55 @@ export async function koerper(kasten, schritte, still) {
     blick.lerpVectors(ZIEL[i], ZIEL[i + 1], p); const w = m(WEIT) * schmal, d = m(DREH); kamera.position.set(blick.x + Math.sin(d) * w, blick.y + w * .07, blick.z + Math.cos(d) * w); kamera.lookAt(blick);
   }, (t, dt) => { h.u.uZeit.value = t; organ.forEach(g => g.visible && g.userData.lauf(t, dt)); lou.rotation.y = Math.sin(t * .35) * .07; });
 }
+
+/* ==================== DIE FLUX-FORMEL ==================== */
+export async function flux(kasten, schritte, still) {
+  const szene = new THREE.Scene(), kamera = new THREE.PerspectiveCamera(27, 1, .1, 100), alles = new THREE.Group(); szene.add(alles); const tmp = V(0, 0, 0), c = new THREE.Color();
+  const h = await haut('lou-kopf', 6, 2.3, () => 0, 1), mitte = h.welt(268, 135); mitte.z = 0;
+
+  // 1 Vernetzung: viele Stimmen auf einer Kugel
+  const netz = new THREE.Group(), orte = [...Array(120)].map((_, i) => { const y = 1 - 2 * (i + .5) / 120, w = i * 2.39996, q = Math.sqrt(1 - y * y), s = 1.9 + r() * .35; return V(Math.cos(w) * q * s, y * s, Math.sin(w) * q * s); }), ge = geflecht(orte, 5, 1.1, { impulse: 160, knoten: .034, deck: .5 }); netz.add(ge); netz.userData.lauf = (t, dt) => ge.userData.lauf(t, dt);
+
+  // 2 Reibung: Ringe, die sich verschieden schnell drehen; wo der Unterschied gross ist, spruehen Funken
+  const bewegt = new THREE.Group(), tempo = [.3, 1.5, -.7, 2.1, -1.3], ringe = tempo.map((v, i) => { const p = []; for (let k = 0; k < 130; k++) { const a = k / 130 * 6.283; p.push(Math.cos(a), 0, Math.sin(a)); } const g = new THREE.Group(), q = lichtpunkte(p, .2 + (i % 2) * .05, ['#ffb35c', '#ff7a3c', '#8fb4ff', '#ffd9a0', '#c98a4a'][i], .95); g.add(q); for (let k = 0; k < 3; k++) { const kopf = lichtpunkte([Math.cos(k * 2.09), 0, Math.sin(k * 2.09)], .75, '#fff0d2'); g.add(kopf); } g.scale.setScalar(1.75 + Math.sin(i * 1.3) * .3); g.position.y = (i - 2) * .62; bewegt.add(g); return g; });
+  const FU = 420, funken = lichtpunkte(Array(FU * 3).fill(0), .24, '#ffc880'), fp = funken.geometry.attributes.position, fd = [...Array(FU)].map((_, i) => ({ s: i % 4, a: r() * 6.283, p: r(), v: .6 + r() })); funken.frustumCulled = false; bewegt.add(funken);
+  bewegt.userData.lauf = (t, dt) => { ringe.forEach((g, i) => { g.rotation.y = t * tempo[i]; }); fd.forEach((f, i) => { f.p += dt * f.v; if (f.p > 1) { f.p = 0; f.a = Math.random() * 6.283; } const q = 1.75 + f.p * .8 * Math.abs(tempo[f.s] - tempo[f.s + 1]) / 2.5; fp.setXYZ(i, Math.cos(f.a) * q, (f.s - 1.5) * .62 + Math.sin(f.p * 9 + i) * .06, Math.sin(f.a) * q); }); fp.needsUpdate = true; };
+
+  // 3 Widerstand: drei Roehren, zu frei, gerade richtig, verstopft
+  const wider = new THREE.Group(), glas = new THREE.MeshStandardMaterial({ color: '#d9c7b0', transparent: true, opacity: .13, roughness: .1, depthWrite: false, side: THREE.DoubleSide });
+  const rohre = [[1.35, 1, 1.5, '#8d8276'], [0, .42, .62, '#ffb35c'], [-1.35, .07, .1, '#b3553a']].map(([y, eng, v, f], k) => {
+    const rad = x => .46 * (1 - (1 - eng) * Math.exp(-x * x * 3.2)), prof = []; for (let i = 0; i <= 60; i++) { const x = -2.3 + i * 4.6 / 60; prof.push(new THREE.Vector2(rad(x) + .03, x)); } const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), glas.clone()); m.rotation.z = -Math.PI / 2; m.position.y = y; wider.add(m);
+    const n = 190, q = lichtpunkte(Array(n * 3).fill(0), k === 1 ? .2 : .16, f, 1); q.frustumCulled = false; q.position.y = y; wider.add(q); const t = [...Array(n)].map(() => ({ x: r() * 4.6 - 2.3, a: r() * 6.283, d: Math.sqrt(r()) }));
+    const glut = lichtpunkte([0, 0, 0], k === 1 ? 2.6 : .01, '#ff9a3c', .85); glut.position.y = y; wider.add(glut); return { q: q.geometry.attributes.position, t, rad, v, k, glut };
+  });
+  wider.userData.lauf = (t, dt) => rohre.forEach(o => { o.t.forEach((p, i) => { const stau = o.k === 2 ? (p.x < -.25 ? Math.max(.02, (-.25 - p.x) / 2.1) : .9) : 1; p.x += dt * (o.k === 2 ? stau * .7 : o.v * .46 / o.rad(p.x)); if (o.k === 2 && p.x > -.3 && p.x < -.2 && Math.random() < .985) p.x = -.3 - Math.random() * .5; if (p.x > 2.3) { p.x = -2.3; p.a = Math.random() * 6.283; } const w = o.rad(p.x) * p.d * .9, dr = o.k === 1 ? p.a + p.x * 2.4 + t * 1.2 : p.a; o.q.setXYZ(i, p.x, Math.cos(dr) * w, Math.sin(dr) * w); }); o.q.needsUpdate = true; o.glut.scale.setScalar(1); o.glut.material.size = o.k === 1 ? 2.3 + Math.sin(t * 2.4) * .4 : .01; });
+
+  // 4 Zwiespalt: zwei Stroeme ziehen in verschiedene Richtungen und verwirbeln in der Mitte
+  const zwie = new THREE.Group(), ZN = HANDY.matches ? 700 : 1400, zo = [-1, 1].map(s => { const q = lichtpunkte(Array(ZN * 3).fill(0), .15, s < 0 ? '#ff8a3c' : '#6f9bf0', .8); q.frustumCulled = false; zwie.add(q); return { s, p: q.geometry.attributes.position, t: [...Array(ZN)].map(() => ({ u: r(), a: r() * 6.283, d: Math.sqrt(r()), v: .1 + r() * .1 })) }; }), zk = lichtpunkte([0, 0, 0], 2, '#ffe6c2', .95); zwie.add(zk);
+  zwie.userData.lauf = (t, dt) => { zo.forEach(o => { o.t.forEach((p, i) => { p.u = (p.u + dt * p.v) % 1; const x = -2.9 + p.u * 3.5, n = glatt(-1.5, .6, x), w = p.a + n * 7 + t * .6, q = misch(.34, 1.15, n * n) * p.d; o.p.setXYZ(i, o.s * x + Math.sin(w * 2) * n * .25, Math.cos(w) * q + o.s * .12 * (1 - n), Math.sin(w) * q); }); o.p.needsUpdate = true; }); zk.material.size = 2.8 + 1.1 * Math.sin(t * 3.1) * Math.sin(t * 1.3); };
+
+  // 5 Schwelle: eine Flaeche; was darueber steigt, beginnt zu leuchten, aber weich
+  const schw = new THREE.Group(), GN = 46, gp = [], gc = new Float32Array(GN * GN * 3); for (let i = 0; i < GN * GN; i++) gp.push((i % GN - GN / 2 + .5) * .105, 0, (Math.floor(i / GN) - GN / 2 + .5) * .105);
+  const feld = lichtpunkte(gp, .2, '#ffffff'); feld.material.vertexColors = true; feld.geometry.setAttribute('color', new THREE.BufferAttribute(gc, 3)); feld.frustumCulled = false; schw.add(feld); const fo = feld.geometry.attributes.position;
+  const grenze = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 5.2), new THREE.MeshBasicMaterial({ color: '#8fb4ff', side: THREE.DoubleSide, opacity: .07, transparent: true, depthWrite: false })); grenze.rotation.x = -Math.PI / 2; grenze.position.y = .35; schw.add(grenze, new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(-2.6, .35, -2.6), V(2.6, .35, -2.6), V(2.6, .35, 2.6), V(-2.6, .35, 2.6)]), new THREE.LineBasicMaterial({ color: '#8fb4ff', opacity: .6, ...ADD })));
+  schw.userData.lauf = t => { const berg = .5 + .5 * Math.sin(t * .55); for (let i = 0; i < GN * GN; i++) { const x = gp[i * 3], z = gp[i * 3 + 2], d = x * x + z * z, y = -.75 + berg * 2.3 * Math.exp(-d * .75) + .16 * Math.sin(x * 3 + t * 1.4) * Math.cos(z * 2.6 - t), g = 1 / (1 + Math.exp(-(y - .35) * 5)); fo.setY(i, y); c.setRGB(.34 + g * .9, .16 + g * .66, .1 + g * .3); c.toArray(gc, i * 3); } fo.needsUpdate = true; feld.geometry.attributes.color.needsUpdate = true; };
+
+  // 6 Messung: Punkte, die keine klare Linie ergeben
+  const mess = new THREE.Group(), mp = [], MN = 420; for (let i = 0; i < MN; i++) { const u = r() + r() + r() - 1.5, v = r() + r() + r() - 1.5; mp.push(u * 1.75, u * .22 + v * 1.25, (r() - .5) * .8); } mess.add(lichtpunkte(mp, .24, AMBER, 1)); const ach = new THREE.LineBasicMaterial({ color: '#b1a597', opacity: .55, ...ADD }); mess.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-2.5, 1.9, 0), V(-2.5, -1.9, 0), V(2.5, -1.9, 0)]), ach));
+  const such = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-2.4, 0, 0), V(2.4, 0, 0)]), new THREE.LineBasicMaterial({ color: '#8fb4ff', opacity: .9, ...ADD })); mess.add(such); mess.userData.lauf = t => { such.position.y = Math.sin(t * .7) * 1.1; such.rotation.z = Math.sin(t * .43) * .5; };
+
+  // 7 Lou, nur aus Linien, mitten im Netz
+  const wer = new THREE.Group(), kopfteil = []; for (let i = 0; i < h.linie.length; i += 3) if (r() < glatt(-1.5, .1, h.linie[i + 1])) kopfteil.push(h.linie[i], h.linie[i + 1], h.linie[i + 2]);   // nach unten loest er sich auf
+  const li = lichtpunkte(kopfteil, .065, AMBER, .9); li.position.copy(mitte).negate(); li.scale.setScalar(1); wer.add(li); const ring = [2.35, 2.6, 2.9].map((w, i) => { const p = []; for (let k = 0; k < 160; k++) { const a = k / 160 * 6.283; p.push(Math.cos(a) * w, Math.sin(a) * w, 0); } const q = lichtpunkte(p, .15, ['#ffb35c', '#8fb4ff', '#c98a4a'][i], .9); wer.add(q); return q; }); wer.position.y = .1;
+  wer.userData.lauf = t => ring.forEach((q, i) => { q.rotation.set(Math.sin(t * .3 + i) * .9 + i, t * (.25 + i * .1), 0); });
+
+  const bilder = [netz, bewegt, wider, zwie, schw, mess, wer]; bilder.forEach(g => alles.add(g));
+  const wann = [[0, 1], [2], [3], [4], [5], [6], [7]], WEIT = [14, 12.4, 12, 12.4, 12.6, 13.4, 12.8, 13.6], HOCH = [.1, .18, .42, .1, .14, .5, .04, .04], DREH = [.2, -.3, .3, -.22, .25, .6, -.12, -.2];
+  const glieder = [...kasten.querySelectorAll('[data-glied]')]; let letzter = -1;
+  buehne(kasten, schritte, still, szene, kamera, f => {
+    const i = Math.min(6, Math.floor(f)), p = f - i, m = a => misch(a[i], a[i + 1], glatt(0, 1, p)), schmal = Math.max(1, 1.08 / kamera.aspect);
+    bilder.forEach((g, k) => { const ab = Math.min(...wann[k].map(w => Math.abs(f - w))), a = wann[k].length > 1 && f < 1 ? 1 : 1 - glatt(.18, .62, ab); decken(g, a); g.scale.setScalar(misch(.8, 1, a)); });
+    const w = m(WEIT) * schmal, d = m(DREH), o = m(HOCH); kamera.position.set(Math.sin(d) * Math.cos(o) * w, Math.sin(o) * w - .35, Math.cos(d) * Math.cos(o) * w); kamera.lookAt(0, -.35, 0);
+    const jetzt = Math.round(f); if (jetzt !== letzter) { letzter = jetzt; glieder.forEach(g => g.classList.toggle('an', g.dataset.glied.split(' ').includes(String(jetzt)))); }
+  }, (t, dt) => { bilder.forEach(g => g.visible && g.userData.lauf && g.userData.lauf(t, dt)); netz.rotation.y = t * .12; });
+}
