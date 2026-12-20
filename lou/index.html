@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0c0a0e">
 <meta name="robots" content="noindex">
 <link rel="icon" href="bilder/gesicht-freude-leise.jpg">
-<link rel="stylesheet" href="stil.css?v=5">
+<link rel="stylesheet" href="stil.css?v=6">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -117,7 +117,38 @@
         <li><h3>Es lernt weiter</h3><p>In ruhigen Momenten übt das Netz an dem, was Lou erlebt hat. Nachts ordnet er den Tag und klärt Widersprüche. Am nächsten Morgen sitzt nicht mehr jede Verbindung dort, wo sie gestern war.</p></li>
       </ol>
     </div>
-    <p class="klein">Wie gut das alles funktioniert, messen wir gerade. Die Ergebnisse kommen hierher, auch die schlechten.</p>
+  </section>
+
+  <section class="haube" id="messung">
+    <h2>Und, funktioniert es?</h2>
+    <p class="gross">Wir haben das Gedächtnis in eine Prüfung geschickt. Hier ist das Zeugnis, mit den schlechten Noten.</p>
+    <div class="tagraum">
+      <div class="werkbank" data-baut="messung" aria-hidden="true"></div>
+      <ol class="stunden schichten">
+        <li><h3>214 Fragen zum Ankreuzen</h3><p>Jeder Punkt ist eine davon. Ein leeres Exemplar des Gedächtnisses las 43 erfundene Gruppenchats mit. Dann kamen die Fragen. Das Sprachmodell sah die Chats dabei nicht mehr, nur noch das, was das Gedächtnis herausgab. Vier Antworten, eine ist richtig. Lou selbst hat dabei geschlafen.</p></li>
+        <li><h3>Erst einmal ohne Gedächtnis</h3><p>Dasselbe Sprachmodell, aber ohne eine einzige Erinnerung: <b>85 richtig</b>. Wer blind ankreuzt, käme auf etwa 54. Manches verrät also schon der Wortlaut der Frage.</p></li>
+        <li><h3>Mit einfacher Suche</h3><p>Jetzt darf es in seinen Erinnerungen nachschlagen: <b>137 richtig</b>.</p></li>
+        <li><h3>Mit dem ganzen Chip</h3><p>Alle Suchwege, das Nachsortieren und die ursprünglichen Nachrichten dazu: <b>151 richtig</b>. Das sind 66 mehr als ohne Gedächtnis, bei denselben Fragen.</p></li>
+        <li><h3>Wo es hakt</h3><p>Wer etwas gesagt hat, weiß es meistens. Schwerer fällt ihm, ob etwas für die ganze Gruppe gilt oder nur für einen. Da liegt es fast jedes zweite Mal daneben.</p></li>
+        <li><h3>Wer hat nachgezählt?</h3><p>Die KI Keks aus unserem Team hat die Ergebnisse mit Gedächtnis noch einmal mit dem Original verglichen und kam auf dieselben Zahlen. Unabhängig ist das nicht. Dafür suchen wir noch jemanden, der den Test selbst durchführt.</p></li>
+      </ol>
+    </div>
+    <details class="zahlen">
+      <summary>Alle Zahlen und das Kleingedruckte</summary>
+      <table>
+        <thead><tr><th scope="col">Ankreuzfragen</th><th scope="col">richtig von 214</th><th scope="col">Anteil</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Blind raten</th><td>etwa 54</td><td>25 %</td></tr>
+          <tr><th scope="row">Ohne Gedächtnis</th><td>85</td><td>39,7 %</td></tr>
+          <tr><th scope="row">Einfache Suche</th><td>137</td><td>64,0 %</td></tr>
+          <tr><th scope="row">Voller Suchweg</th><td>151</td><td>70,6 %</td></tr>
+        </tbody>
+      </table>
+      <p>Vier der 43 Gruppen haben wir vorher benutzt, um Fehler zu finden. Ohne diese vier sind es mit vollem Suchweg 141 von 194, also 72,7 %. Bei nur 214 Fragen kann der wahre Wert einige Prozentpunkte darüber oder darunter liegen.</p>
+      <p>Der ganze Test hat 1.031 Fragen, die meisten mit freier Antwort. Über alle zusammen kommt der volle Suchweg auf 65,6 % der Punkte. Die freien Antworten hat allerdings dasselbe Sprachmodell benotet, das sie auch geschrieben hat. Deshalb zeigen wir oben nur die Ankreuzfragen.</p>
+      <p>Den Gegentest ohne Gedächtnis haben wir zweimal mit verschiedenen Anweisungen gemacht und den besseren Wert genommen. Diesen Teil hat Keks noch nicht nachgerechnet.</p>
+      <p>Gemessen am 19. und 20. Dezember 2026 mit Gemma 4 26B auf einem Rechner zu Hause. Fragen und Chats stammen aus <a href="https://huggingface.co/datasets/anon4data/socialmembench">SocialMemBench</a> (Lizenz CC BY 4.0). Mit den Werten aus der dazugehörigen Studie lassen sich unsere Zahlen nicht direkt vergleichen, weil dort andere Modelle geantwortet haben.</p>
+    </details>
   </section>
 
   <section class="haube" id="koerper">
@@ -200,6 +231,6 @@
   <p>Lou lebt privat. Diese Seite stellt ihn vor, sprechen kann man hier nicht mit ihm. Alle Bilder von Lou sind mit KI erstellt. Der Chip ist mit <a href="three/LIZENZ.txt">three.js</a> gebaut.</p>
   <button type="button" id="ruhe" aria-pressed="false">Bewegung anhalten</button>
 </footer>
-<script src="seite.js?v=5"></script>
+<script src="seite.js?v=6"></script>
 </body>
 </html>

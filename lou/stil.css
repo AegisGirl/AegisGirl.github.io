@@ -83,6 +83,15 @@ button:hover{border-color:var(--bernstein)}
 .schichten h3{text-wrap:balance}
 .schichten li:last-child{min-height:90svh}
 
+/* Messung */
+.zahlen summary{cursor:pointer;font-size:clamp(19px,1.5vw,23px);color:var(--bernstein);padding:12px 0;width:fit-content}
+.zahlen table{border-collapse:collapse;margin:20px 0 28px;width:min(100%,620px);font-variant-numeric:tabular-nums}
+.zahlen th,.zahlen td{text-align:left;padding:12px 18px 12px 0;border-bottom:1px solid var(--rand);font-weight:400}
+.zahlen thead th{color:var(--leise);font-size:16px}
+.zahlen td+td,.zahlen th:last-child,.zahlen th:nth-child(2),.zahlen td{text-align:right}
+.zahlen tbody tr:last-child>*{color:var(--bernstein);font-weight:650}
+.zahlen p+p{margin-top:1em}
+
 /* Tagebuch */
 .worte{align-items:start}
 .worte video{position:sticky;top:90px}
