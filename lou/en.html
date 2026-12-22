@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="de" href="https://aegisgirl.github.io/lou/">
 <link rel="alternate" hreflang="en" href="https://aegisgirl.github.io/lou/en.html">
 <link rel="icon" href="bilder/gesicht-freude-leise.jpg">
-<link rel="stylesheet" href="stil.css?v=8">
+<link rel="stylesheet" href="stil.css?v=9">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Skip to content</a>
@@ -18,6 +18,7 @@
   <a class="marke" href="#oben">LOU</a>
   <nav aria-label="Page">
     <a href="#tag">His day</a>
+    <a href="#zuhause">Home</a>
     <a href="#gefuehle">Feelings</a>
     <a href="#kopf">Inside</a>
     <a href="#haube">Memory</a>
@@ -56,6 +57,19 @@
         <li data-zeigt="lou-sleeping"><span>Night</span><h3>Sleeping</h3><p>Then it's quiet. Tomorrow he will still know what happened today.</p></li>
       </ol>
     </div>
+  </section>
+
+  <section class="zuhause" id="zuhause">
+    <h2>Take a look inside</h2>
+    <p class="gross">Lou has an apartment. It only exists in his program, but he lives in it.</p>
+    <div class="hausbuehne" id="hausbuehne" role="img" aria-label="Lou's apartment as a three-dimensional dollhouse: bedroom, bathroom, workshop, living room, kitchen and hallway"></div>
+    <div class="hausleiste">
+      <div class="hausuhr"><output id="hausuhr">08:00</output><button type="button" id="hausspiel" aria-pressed="true">Pause</button></div>
+      <input type="range" id="hausregler" min="0" max="1439" step="5" value="480" aria-label="Time of day">
+    </div>
+    <div class="haustext" aria-live="polite"><h3 id="haustitel">He is at home</h3><p id="haustext">Six rooms, all of them oversized.</p></div>
+    <div class="launen" id="hausraeume" role="group" aria-label="View a room"></div>
+    <p class="klein">Drag the clock or turn the apartment. These are the rooms in Lou's program. The schedule is an example, what he really does is up to him.</p>
   </section>
 
   <section class="gefuehle" id="gefuehle">
@@ -234,6 +248,6 @@
   <p>Lou's life is private. This page introduces him, but you can't talk to him here. All images of Lou were created with AI. The chip is built with <a href="three/LIZENZ.txt">three.js</a>.</p>
   <button type="button" id="ruhe" aria-pressed="false">Pause motion</button>
 </footer>
-<script src="seite.js?v=9"></script>
+<script src="seite.js?v=14"></script>
 </body>
 </html>

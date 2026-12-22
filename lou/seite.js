@@ -64,6 +64,15 @@
     naehe.observe(kasten);
   });
 
+  // Lous Wohnung: laedt erst, wenn man in die Naehe kommt; ohne 3D verschwindet nur die Buehne mit ihrer Bedienung
+  const haus = document.getElementById('hausbuehne'), id = n => document.getElementById('haus' + n);
+  const hausnaehe = new IntersectionObserver(e => {
+    if (!e[0].isIntersecting) return; hausnaehe.disconnect();
+    const bau = () => import('./wohnung.js?v=5').then(m => m.starten(haus, { uhr: id('uhr'), spiel: id('spiel'), regler: id('regler'), titel: id('titel'), text: id('text'), raeume: id('raeume') }, () => still));
+    bau().catch(() => new Promise(w => setTimeout(w, 2500)).then(() => { haus.textContent = ''; id('raeume').textContent = ''; return bau(); })).catch(() => haus.closest('section').classList.add('ohne3d'));
+  }, { rootMargin: '1000px' });
+  hausnaehe.observe(haus);
+
   // Gefuehle
   const gesicht = document.getElementById('gesicht'), launen = [...document.querySelectorAll('[data-laune]')];
   launen.forEach(b => b.addEventListener('click', () => {

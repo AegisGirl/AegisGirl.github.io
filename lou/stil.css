@@ -54,6 +54,23 @@ nav{align-items:center}
 .stunden h3{font-size:clamp(32px,3.6vw,54px);font-weight:700;letter-spacing:-.025em;line-height:1.05}
 .stunden p{max-width:29em;font-size:clamp(18px,1.3vw,21px)}
 
+/* Zuhause */
+.zuhause h2+.gross{margin-top:22px}
+.hausbuehne{position:relative;height:min(74svh,820px);margin:clamp(8px,2vw,28px) calc(-1*var(--rand-x)) 0;cursor:grab;touch-action:pan-y}
+.hausbuehne:active{cursor:grabbing}
+.hausbuehne canvas{display:block;width:100%;height:100%}
+.hausleiste{display:grid;grid-template-columns:auto 1fr;gap:12px clamp(20px,3vw,44px);align-items:center}
+.hausuhr{display:flex;align-items:center;gap:18px}
+.hausuhr output{font:700 clamp(34px,3.6vw,54px)/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:2.9em}
+.hausleiste input{width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.hausleiste input::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#1a2140,#1a2140 24%,#d98a6a 28%,#a8cbe6 36%,#bfe0f5 58%,#e8b27a 71%,#a8506a 78%,#1a2140 85%)}
+.hausleiste input::-moz-range-track{height:10px;border-radius:9px;background:linear-gradient(90deg,#1a2140,#1a2140 24%,#d98a6a 28%,#a8cbe6 36%,#bfe0f5 58%,#e8b27a 71%,#a8506a 78%,#1a2140 85%)}
+.hausleiste input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--bernstein);border:3px solid var(--grund)}
+.hausleiste input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--bernstein);border:3px solid var(--grund)}
+.haustext{min-height:7.2em;margin-top:22px}.haustext p{margin-top:6px;font-size:clamp(18px,1.3vw,21px)}
+.zuhause .launen{max-width:none;margin:14px 0 24px}
+.ohne3d .hausbuehne,.ohne3d .hausleiste{display:none}
+
 /* Gefuehle */
 .gefuehle{display:grid;grid-template-columns:1fr minmax(0,560px);gap:clamp(32px,7vw,120px);align-items:center;justify-content:space-between}
 .gefuehle h2+p{margin-top:24px}
@@ -127,11 +144,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 footer p{font-size:16px}
 
 @media (max-width:820px){
-  nav a{font-size:15px} nav a[href="#tag"],nav a[href="#gefuehle"],nav a[href="#weg"]{display:none}
+  nav a{font-size:15px} nav a[href="#tag"],nav a[href="#zuhause"],nav a[href="#gefuehle"],nav a[href="#weg"]{display:none}
   .sprache a{font-size:13px;padding:8px 9px}
   .werkbank{-webkit-mask-image:none;mask-image:none;top:60px;height:52svh;margin:0 calc(-1*var(--rand-x));z-index:1;background:linear-gradient(var(--grund) 88%,transparent)}
   .formel{bottom:8px;font-size:clamp(16px,4.6vw,20px);line-height:1.35;right:0}
   .haube .stunden li,.haube .stunden li:first-child{min-height:68svh;padding-top:18px}
+  .hausbuehne{height:58svh} .hausleiste{grid-template-columns:1fr} .hausuhr{justify-content:space-between}
   .worte video{position:static;max-width:420px}
   .anfang{padding-bottom:40px}
   .name{top:9vh;font-size:62vw}
