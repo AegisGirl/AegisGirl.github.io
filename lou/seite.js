@@ -49,7 +49,7 @@
   stunden.forEach(li => uhr.observe(li));
 
   // Kopf, Chip und Koerper in 3D. Jedes Bild wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
-  const bauen = { kopf: () => import('./zerlegt.js?v=6').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=6').then(m => m.koerper), flux: () => import('./zerlegt.js?v=6').then(m => m.flux), chip: () => import('./chip.js?v=5').then(m => m.starten), messung: () => import('./messung.js?v=2').then(m => m.starten) };
+  const bauen = { kopf: () => import('./zerlegt.js?v=6').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=6').then(m => m.koerper), flux: () => import('./zerlegt.js?v=6').then(m => m.flux), chip: () => import('./chip.js?v=5').then(m => m.starten), platine: () => import('./platine.js?v=1').then(m => m.starten), messung: () => import('./messung.js?v=2').then(m => m.starten) };
   document.querySelectorAll('[data-baut]').forEach(kasten => {
     const schritte = [...kasten.parentElement.querySelectorAll('.schichten li')];
     const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schritte.forEach(li => li.classList.toggle('da', li === x.target)); }),
