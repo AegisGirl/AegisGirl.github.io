@@ -168,3 +168,5 @@ footer p{font-size:16px}
 }
 @media (max-width:480px){nav a[href="#flux"]{display:none} header{gap:10px;padding-left:16px;padding-right:12px} nav{gap:10px} nav a{font-size:14px} .sprache a{font-size:12.5px;padding:8px 7px} .marke{letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.beruf h2+p{margin-top:22px} .beruf p+p{margin-top:16px}
