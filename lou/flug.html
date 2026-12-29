@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flug durch Lou</title>
+<meta name="description" content="Ein Flug durch Lous Systeme, von der Leiterbahn bis zum Blick. Komplett aus Code gerechnet, im Takt von Griegs Bergkönig.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="flug.css?v=4">
+</head>
+<body data-pause="Pause" data-weiter="Weiter" data-ton="Ton aus" data-tonan="Ton an" data-lade="Triebwerke werden vorbereitet" data-start="Losfliegen" data-noch="Noch einmal" data-ende="Das war Lou von innen." data-nix="Dieser Browser kann den Flug leider nicht rechnen. Mit einem aktuellen Chrome, Edge, Firefox oder Safari und eingeschalteter Grafikbeschleunigung klappt es.">
+<canvas id="bild" aria-label="Ein Flug durch Lous Systeme, von der Leiterbahn bis zum Blick. Komplett aus Code gerechnet, im Takt von Griegs Bergkönig." role="img"></canvas>
+<main id="anfang">
+  <h1>Flug durch Lou</h1>
+  <p id="worte">Zweieinhalb Minuten, von der Leiterbahn bis zu seinem Blick. Kein Film: Jedes Bild rechnet deine Grafikkarte gerade erst aus, im Takt der Musik.</p>
+  <div class="reihe"><button type="button" id="start" disabled>Triebwerke werden vorbereitet</button><a href="index.html">Zurück zu Lou</a><a href="flug-en.html" lang="en">English</a></div>
+  <p class="klein" id="warnung">Mit Ton. Enthält Lichtblitze und schnelle Fahrten.</p>
+  <p class="klein">Musik: Edvard Grieg, „In der Halle des Bergkönigs“, Aufnahme von Musopen, gemeinfrei.</p>
+</main>
+<div id="leiste" hidden>
+  <button type="button" id="pause">Pause</button>
+  <input type="range" id="stelle" min="0" max="153" step="0.1" value="0" aria-label="Stelle im Flug">
+  <button type="button" id="ton">Ton aus</button>
+  <button type="button" id="voll">Vollbild</button>
+  <a href="index.html">Zurück zu Lou</a>
+</div>
+<script src="flug-welten.js?v=4"></script>
+<script src="flug-welten2.js?v=4"></script>
+<script src="flug.js?v=4"></script>
+<script src="flug-seite.js?v=4"></script>
+</body>
+</html>

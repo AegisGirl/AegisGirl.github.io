@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:#f3ece2;font:400 clamp(17px,1.2vw,20px)/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block}
+body.fliegt:not(.wach){cursor:none}
+#anfang{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:clamp(24px,6vw,96px);padding-bottom:max(clamp(28px,7vh,80px),env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.25) 65%,transparent),linear-gradient(to right,rgba(0,0,0,.55),transparent 62%);transition:opacity .9s,visibility .9s}
+.fliegt #anfang{opacity:0;visibility:hidden}
+h1{font:700 clamp(46px,8.4vw,138px)/.95 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+p{max-width:34em;text-wrap:pretty}
+.klein{font-size:15px;color:#b9ad9e}
+.reihe{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:6px 0}
+button{font:inherit;color:#f3ece2;background:rgba(21,17,24,.82);border:1px solid #4a4038;border-radius:999px;min-height:46px;padding:9px 20px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#ffb35c}
+#start{background:#ffb35c;border-color:#ffb35c;color:#1d1106;font-weight:650;font-size:1.12em;padding:13px 32px;min-width:9em}
+#start:disabled{background:rgba(21,17,24,.82);color:#b9ad9e;border-color:#4a4038;cursor:default}
+a{color:#ffb35c;text-underline-offset:.2em;padding:8px 0;white-space:nowrap}
+:focus-visible{outline:2px solid #ffb35c;outline-offset:4px;border-radius:6px}
+#leiste{position:fixed;inset:auto 0 0;display:flex;gap:14px;align-items:center;padding:40px clamp(14px,3vw,40px) max(18px,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.75),transparent);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#leiste[hidden]{display:none}
+.wach #leiste,#leiste:focus-within{opacity:1;visibility:visible}
+#stelle{flex:1;min-width:60px;height:46px;accent-color:#ffb35c;background:transparent;cursor:pointer}
+@media (max-width:700px){#leiste{flex-wrap:wrap;gap:4px 10px;font-size:15px}#stelle{flex:1 0 100%;order:-1}#leiste button{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

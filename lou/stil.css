@@ -178,3 +178,13 @@ footer p{font-size:16px}
 footer{padding-bottom:104px}
 @media (min-width:821px){.lou{height:min(88svh,60vw);right:1vw}}
 @media (max-width:820px){.musik{width:48px;height:48px;padding:0;justify-content:center}.musik span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* Einstieg in den Flug */
+.flug{padding:0}
+.flug a{position:relative;display:block;color:var(--text);text-decoration:none;overflow:hidden;background:#000}
+.flug img{display:block;width:100%;height:min(86svh,62vw);min-height:520px;object-fit:cover;transition:transform 1.6s var(--weich)}
+.flug a:hover img{transform:scale(1.05)}
+.flugtext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:18px;padding:clamp(40px,7vw,100px) var(--rand-x);background:linear-gradient(to top,rgba(6,4,10,.86),rgba(6,4,10,.2) 62%,transparent)}
+.flugtext strong{font:700 clamp(38px,6vw,96px)/1 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.flugtext>span{max-width:34em;font-size:clamp(18px,1.4vw,22px);line-height:1.5}
+.flugtext b{background:var(--bernstein);color:#1d1106;border-radius:999px;padding:13px 30px;font-weight:650;margin-top:6px}
