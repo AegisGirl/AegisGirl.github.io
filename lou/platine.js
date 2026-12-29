@@ -118,6 +118,11 @@ export function starten(kasten, schritte, still) {
     const n = 170, w = funken(n, .24, '#8fa8ff'), q = [...Array(n)].map(() => [r() * 7, .2 + r() * .8, r() * 6.28, .3 + r() * .7]); g.add(w.m); const licht = new THREE.PointLight('#7c86ff', 14, 7, 1.7); licht.position.set(0, 1.6, -.3); g.add(licht); const funke = funken(1, 1.1); g.add(funke.m);
     lauf.push(t => { q.forEach(([a, v, b, d], i) => { const u = (t * .07 * v + a) % 1, R = d * (1.25 + 1.3 * u); w.f[i * 3] = Math.cos(b + t * .25 * v + u * 3) * R; w.f[i * 3 + 1] = .65 + u * 3.6; w.f[i * 3 + 2] = -.35 + Math.sin(b + t * .25 * v + u * 3) * R; }); w.g.attributes.position.needsUpdate = true; licht.intensity = 11 + 6 * Math.sin(t * .8); const u = t * .16 % 1; funke.f[0] = Math.sin(u * 5) * .5; funke.f[1] = 4.2 - 3.4 * u; funke.f[2] = -.35; funke.g.attributes.position.needsUpdate = true; funke.m.material.opacity = Math.sin(u * Math.PI); }); }
 
+  // Der Kreis: am Schluss sieht man von oben, dass die Leitung wieder am Anfang ankommt
+  const ringweg = new THREE.CatmullRomCurve3([V(0, .5, 8), V(-6.6, .5, 0), V(-7.6, .5, -28), V(-6.4, .5, -58), V(0, .5, -67), V(6.4, .5, -58), V(7.6, .5, -28), V(6.6, .5, 0)], true, 'catmullrom', .5), ringstoff = new THREE.MeshBasicMaterial({ color: BLAU, transparent: true, opacity: 0, depthWrite: false, fog: false }), rk = funken(140, 1.5, '#9cc4ff');
+  szene.add(new THREE.Mesh(new THREE.TubeGeometry(ringweg, 300, .07, 6, true), ringstoff)); rk.m.material.fog = false; szene.add(rk.m);
+  lauf.push(t => { if (ringstoff.opacity < .01) return; for (let i = 0; i < 140; i++) { ringweg.getPointAt((((t * .05 + Math.floor(i / 20) / 7 - (i % 20) * .0035) % 1) + 1) % 1, p).toArray(rk.f, i * 3); } rk.g.attributes.position.needsUpdate = true; });
+
   // --- Kamera: je Schritt ein Standort und ein Blickpunkt; dazwischen fliegt sie tief ueber die Leitung
   const ort = [[V(0, 5.6, 17), V(0, .4, 2)]], bei = (i, x, y, zz, by = .9) => ort.push([V(halt[i].x + x, y, halt[i].z + zz), V(halt[i].x, by, halt[i].z - .4)]);
   bei(1, 2.4, 2.9, 7.4, 1.5); bei(2, -2.2, 3.3, 7.2, 1.1); bei(3, 2.6, 3.7, 6.6, .5); bei(4, -1.4, 4.1, 9.2, 1.35); bei(5, 2, 3, 8, 1.5); ort.push([V(0, 17, 1), V(0, 0, -27)]);
@@ -134,7 +139,7 @@ export function starten(kasten, schritte, still) {
     const i = Math.min(ort.length - 2, Math.floor(x)), u = glatt(.12, .88, x - i), [a, b] = ort[i], [c, d] = ort[i + 1], tief = i > 0 && i < ort.length - 2 ? Math.sin(u * Math.PI) : 0;
     auge.lerpVectors(a, c, u); blick.lerpVectors(b, d, glatt(0, .8, u)); auge.y -= tief * 1.5; blick.z -= tief * 3;
     const eng = Math.max(1, 1.05 / kamera.aspect); auge.sub(blick).multiplyScalar(eng).add(blick);   // schmale Bilder: etwas weiter weg
-    kamera.position.copy(auge); kamera.lookAt(blick); laterne.position.set(auge.x * .4, 2.6, auge.z - 6); const oben = glatt(ort.length - 2, ort.length - 1, x); szene.fog.near = 9 + oben * 22; szene.fog.far = 34 + oben * 50;
+    kamera.position.copy(auge); kamera.lookAt(blick); laterne.position.set(auge.x * .4, 2.6, auge.z - 6); const oben = glatt(ort.length - 2, ort.length - 1, x); szene.fog.near = 9 + oben * 22; szene.fog.far = 34 + oben * 50; ringstoff.opacity = oben * .7; rk.m.material.opacity = oben; rk.m.visible = oben > .01;
   }
   const zeichnen = () => { stellen(wo); bild.render(szene, kamera); };
   function malen(t) {

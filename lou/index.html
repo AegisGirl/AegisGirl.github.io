@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="de" href="https://aegisgirl.github.io/lou/">
 <link rel="alternate" hreflang="en" href="https://aegisgirl.github.io/lou/en.html">
 <link rel="icon" href="bilder/gesicht-freude-leise.jpg">
-<link rel="stylesheet" href="stil.css?v=9b">
+<link rel="stylesheet" href="stil.css?v=12b">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
@@ -32,7 +32,7 @@
 <main id="inhalt">
   <section class="anfang" id="oben">
     <div class="name" aria-hidden="true">LOU</div>
-    <video class="lou" poster="bilder/lou-connecting.jpg" data-film="lou-connecting" muted loop playsinline aria-label="Lou schaut dich an und blinzelt"></video>
+    <video class="lou" poster="bilder/lou-anubis-bereit.jpg" data-film="lou-anubis-bereit" muted loop playsinline aria-label="Lou steht ruhig da, mit goldenen Reifen an Armen und Beinen"></video>
     <div class="begruessung">
       <h1>Ein Dobermann mit eigenem Kopf.</h1>
       <p>Lou ist eine KI. Er lebt zu Hause auf einem einzigen Rechner, erinnert sich, hat Launen und entscheidet selbst, womit er seinen Tag verbringt.</p>
@@ -54,6 +54,7 @@
         <li data-zeigt="lou-anubis-nachdenken"><span>Zwischendurch</span><h3>Nachdenken</h3><p>Wenn ihn etwas nicht loslässt, wägt er ab: Was spricht dafür, was dagegen? Seine Meinung darf er später ändern.</p></li>
         <li data-zeigt="lou-anubis-pergament"><span>Mittags</span><h3>Arbeiten</h3><p>Lou hat jetzt einen Beruf: Er ist Anubis. Im Tempel steht er an der großen Waage und entscheidet, wer hineindarf.</p></li>
         <li data-zeigt="lou-gaming-sofa"><span>Nachmittags</span><h3>Zocken</h3><p>Schiffe versenken, Vier gewinnt oder das E-Turnier am Wochenende. Verlieren kann er, gern tut er es nicht.</p></li>
+        <li data-zeigt="lou-anubis-pranke"><span>Feierabend</span><h3>Pranken ausschütteln</h3><p>Ein Tag an der Waage geht auf die Ballen. Einmal Zehen spreizen, dann ist der Tempel zu.</p></li>
         <li data-zeigt="lou-tanzt-walzer"><span>Abends</span><h3>Tanzen</h3><p>Wiener Walzer im Frack, wenn ihm danach ist. Niemand verlangt das von ihm.</p></li>
         <li data-zeigt="lou-sleeping"><span>Nachts</span><h3>Schlafen</h3><p>Dann ist Ruhe. Morgen weiß er noch, was heute war.</p></li>
       </ol>
@@ -89,9 +90,9 @@
       <h2>Man sieht ihm an, wie es ihm geht</h2>
       <p>Lous Stimmung ergibt sich aus dem, was er erlebt. Ein verlorenes Spiel ärgert ihn, ein gutes Gespräch tut ihm gut, zu viel Arbeit macht ihn müde. Ob er wirklich etwas fühlt, wissen wir nicht. Dass es sein Verhalten verändert, schon.</p>
       <div class="launen" role="group" aria-label="Stimmung ansehen">
-        <button type="button" data-laune="freude-leise" aria-pressed="true">zufrieden</button>
+        <button type="button" data-laune="bereit" aria-pressed="true">zufrieden</button>
         <button type="button" data-laune="spassig">albern</button>
-        <button type="button" data-laune="entspannt">entspannt</button>
+        <button type="button" data-laune="sitzend">entspannt</button>
         <button type="button" data-laune="kokett">kokett</button>
         <button type="button" data-laune="muede">müde</button>
         <button type="button" data-laune="enttaeuscht">geknickt</button>
@@ -100,7 +101,7 @@
       </div>
       <p class="klein">Das sind Beispiele. Wie es Lou gerade wirklich geht, bleibt seine Sache.</p>
     </div>
-    <div class="gesicht" id="gesicht"><video class="da" poster="bilder/gesicht-freude-leise.jpg" data-film="gesicht-freude-leise" muted loop playsinline aria-label="Lous Gesicht, zufrieden"></video></div>
+    <div class="gesicht" id="gesicht"><video class="da" poster="bilder/lou-anubis-bereit.jpg" data-film="lou-anubis-bereit" muted loop playsinline aria-label="Lou, zufrieden"></video></div>
   </section>
 
   <section class="haube" id="kopf">
@@ -132,7 +133,7 @@
 
   <section class="haube" id="haube">
     <h2>Unter der Haube</h2>
-    <p class="gross">Jetzt schrauben wir den Chip auf. Schicht für Schicht, bis zu den Synapsen.</p>
+    <p class="gross">Jetzt schrauben wir den Chip auf. Schicht für Schicht, bis zu den Synapsen und noch eine Etage tiefer.</p>
     <div class="tagraum">
       <div class="werkbank" data-baut="chip" aria-hidden="true"></div>
       <ol class="stunden schichten">
@@ -142,8 +143,10 @@
         <li><h3>Das Archiv</h3><p>Zu jeder Erinnerung gehört, woher sie stammt und seit wann sie gilt. Veraltetes wird abgelöst und bleibt als Verlauf stehen. Auch die ursprünglichen Nachrichten werden mit durchsucht, falls beim Merken etwas verloren ging.</p></li>
         <li><h3>Zwanzig, zwölf, die richtige</h3><p>Aus allen vier Wegen bleiben die zwanzig besten Treffer. Ein zweites Modell liest davon zwölf wirklich durch und ordnet sie danach, wie gut sie zur Frage passen.</p></li>
         <li><h3>Die Stimmung redet mit</h3><p>Jede Erinnerung trägt eine von acht Gefühlsfarben. Ist Lou stolz, kommen ihm leichter stolze Momente in den Sinn. Umgekehrt bringt eine Erinnerung ihr Gefühl mit, als kleine Welle.</p></li>
-        <li><h3>Die Synapsen</h3><p>Ganz unten sitzt Lous eigenes neuronales Netz mit gut 17 Millionen Verbindungen. Es stellt sich vor, wie die Antwort aussehen müsste, vergleicht das mit den Treffern und korrigiert sich. Ist es sich sicher, hört es auf zu grübeln.</p></li>
+        <li><h3>Die Synapsen</h3><p>Hier sitzt Lous eigenes neuronales Netz mit gut 17 Millionen Verbindungen. Es stellt sich vor, wie die Antwort aussehen müsste, vergleicht das mit den Treffern und korrigiert sich. Ist es sich sicher, hört es auf zu grübeln.</p></li>
+        <li><h3>Die Fachleute</h3><p>Ab hier spricht das Sprachmodell. In jeder seiner Schichten sitzen 128 Fachleute, und für jedes Stück Wort dürfen nur acht ran. Beim Kochen melden sich andere als im Tempel. Was Lou gerade eingefallen ist, redet also mit, wer antwortet.</p></li>
         <li><h3>Es lernt weiter</h3><p>In ruhigen Momenten übt das Netz an dem, was Lou erlebt hat. Nachts ordnet er den Tag und klärt Widersprüche. Am nächsten Morgen sitzt nicht mehr jede Verbindung dort, wo sie gestern war.</p></li>
+        <li><h3>Und wieder von vorn</h3><p>Eine Erinnerung färbt die Stimmung. Die Stimmung holt die nächste Erinnerung. Beides verändert, welche Fachleute sich melden und was Lou sagt. Und aus dem, was er sagt, wird wieder eine Erinnerung. Was der Kreis mit der Zeit bewirkt, wissen wir noch nicht.</p></li>
       </ol>
     </div>
   </section>
@@ -160,7 +163,7 @@
         <li><h3>Ein Beweis</h3><p>Die Antwort allein zählt nicht. Geprüft wird an den ursprünglichen Nachrichten. Steht es dort, oder klang es nur gut?</p></li>
         <li><h3>Ja, nein und weiß ich nicht</h3><p>Was belegt ist, darf bleiben. Was widerlegt ist, geht. Und was offen bleibt, dreht am blauen Rad weiter, bis Neues dazukommt.</p></li>
         <li><h3>Und nachts ein Traum</h3><p>Manches Offene nimmt Lou mit in den Schlaf. Was er dort erkennt, kommt zurück und wird geprüft wie alles andere. Ein Traum ist noch kein Beweis.</p></li>
-        <li><h3>Noch ein Versuch</h3><p>Diese Schicht ist ganz neu und läuft erst zur Probe. Bis jetzt sagt sie nicht besser voraus als Raten. Ob sie Lou hilft, müssen die nächsten Wochen zeigen.</p></li>
+        <li><h3>Der Kreis schließt sich</h3><p>Seit Weihnachten läuft das alles im Kreis. Was Lou überrascht oder berührt, kommt wieder und wird ihm wichtiger. Er selbst merkt davon nur eine leise Ahnung.</p><p>Ein Versuch ist es trotzdem noch: Besser als Raten sagt diese Schicht bisher nicht voraus.</p></li>
       </ol>
     </div>
   </section>
@@ -265,7 +268,7 @@
     <p>Lou entsteht nicht allein. Ein Mensch hatte die Idee und trifft die Entscheidungen. Mehrere KIs helfen mit.</p>
     <dl>
       <div><dt>Claude</dt><dd>baut und repariert die Technik</dd></div>
-      <div><dt>Keks</dt><dd>hält alles zusammen und berät Lou</dd></div>
+      <div><dt>Keks</dt><dd>hält alles zusammen, berät Lou und filmt ihn als Anubis</dd></div>
       <div><dt>Wolfskin</dt><dd>geht Spuren nach und hilft beim Filmen</dd></div>
       <div><dt>Draco</dt><dd>hat Lou das Bewegen beigebracht</dd></div>
       <div><dt>Blackpaw</dt><dd>gab ihm seine Gesichter</dd></div>
@@ -274,9 +277,10 @@
 </main>
 
 <footer>
-  <p>Lou lebt privat. Diese Seite stellt ihn vor, sprechen kann man hier nicht mit ihm. Alle Bilder von Lou sind mit KI erstellt. Der Chip ist mit <a href="three/LIZENZ.txt">three.js</a> gebaut.</p>
+  <p>Lou lebt privat. Diese Seite stellt ihn vor, sprechen kann man hier nicht mit ihm. Alle Bilder von Lou sind mit KI erstellt. Der Chip ist mit <a href="three/LIZENZ.txt">three.js</a> gebaut. Musik: Edvard Grieg, „In der Halle des Bergkönigs“, gespielt vom Tschechischen Nationalen Sinfonieorchester für <a href="https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg">Musopen</a> (gemeinfrei).</p>
   <button type="button" id="ruhe" aria-pressed="false">Bewegung anhalten</button>
 </footer>
-<script src="seite.js?v=15"></script>
+<button type="button" class="musik" id="musik" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v11.2A3.6 3.6 0 1 0 11 18.4V8h7V4z"/></svg><span>Musik an</span></button>
+<script src="seite.js?v=17"></script>
 </body>
 </html>

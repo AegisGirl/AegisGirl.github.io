@@ -1,4 +1,4 @@
-// Der zerlegbare Chip: sieben Schichten fuer sieben Teile von Lous Gedaechtnis. Wird von seite.js erst geladen, wenn man in die Naehe scrollt.
+// Der zerlegbare Chip: acht Schichten fuer acht Teile von Lous Gedaechtnis. Wird von seite.js erst geladen, wenn man in die Naehe scrollt.
 import * as THREE from './three/three.module.js';
 import { RoundedBoxGeometry } from './three/RoundedBoxGeometry.js';
 import { RoomEnvironment } from './three/RoomEnvironment.js';
@@ -174,6 +174,35 @@ function synapsen() {
   g.userData.lauf(0, .001); return g;
 }
 
+// Fachleute: 128 Zellen, von denen immer nur acht arbeiten; was von oben hereinfaellt, waehlt mit aus, welche
+function fachleute() {
+  const g = platte(5.5, .16, DUNKEL, (c, n) => { c.fillStyle = '#100c0c'; c.fillRect(0, 0, n, n); bahnen(c, n, 70, 'rgba(255,179,92,.16)', 2); });
+  const ort = i => [(i % 16 - 7.5) * .325, (Math.floor(i / 16) - 3.5) * .62], h = new THREE.Object3D(), f = new THREE.Color(), grund = new THREE.Color('#3b2a21'), warm = new THREE.Color('#7a4a26'), hell = new THREE.Color(5, 2.5, .8);
+  const m = new THREE.InstancedMesh(new RoundedBoxGeometry(.24, 1, .46, 2, .04), new THREE.MeshStandardMaterial({ metalness: .35, roughness: .4 }), 128); g.add(m);
+  const runde = [...Array(6)].map(() => { const w = new Set(); while (w.size < 8) w.add(Math.floor(r() * 128)); return [...w]; }), stamm = new Set(runde.map(w => w[0]));   // wer oft dabei ist, bleibt ein wenig warm
+  const n = 8 * 5, sp = new Float32Array(n * 3), sg = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  const punkt = leinwand(64, c => { const v = c.createRadialGradient(32, 32, 0, 32, 32, 32); v.addColorStop(0, 'rgba(255,246,225,1)'); v.addColorStop(.3, 'rgba(255,190,105,.7)'); v.addColorStop(1, 'rgba(255,140,40,0)'); c.fillStyle = v; c.fillRect(0, 0, 64, 64); });
+  const regen = new THREE.Points(sg, new THREE.PointsMaterial({ map: punkt, size: .34, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); regen.frustumCulled = false; g.add(regen);
+  g.userData.lauf = t => {
+    const u = t * .42, w = runde[Math.floor(u) % runde.length], p = u % 1, an = glatt(.3, .42, p) * (1 - glatt(.84, 1, p));
+    for (let i = 0; i < 128; i++) { const a = w.includes(i) ? an : 0, ho = .16 + a * .42, [x, z] = ort(i); h.position.set(x, .08 + ho / 2, z); h.scale.set(1, ho, 1); h.updateMatrix(); m.setMatrixAt(i, h.matrix); m.setColorAt(i, f.copy(stamm.has(i) ? warm : grund).lerp(hell, a)); }
+    m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true;
+    w.forEach((z, i) => { const [x, y] = ort(z); for (let k = 0; k < 5; k++) { const q = Math.min(1, Math.max(0, p / .36 - k * .05 - i * .02)), j = (i * 5 + k) * 3; sp[j] = x * q; sp[j + 1] = q <= 0 || q >= 1 ? -999 : 2.6 - 2.35 * q * q; sp[j + 2] = y * q; } });
+    sg.attributes.position.needsUpdate = true;
+  };
+  g.userData.lauf(0); return g;
+}
+
+// Der Kreis: ein Lichtband um den ganzen Chip, auf dem alles wieder oben ankommt
+function kreis() {
+  const g = new THREE.Group(), n = 9 * 26, sp = new Float32Array(n * 3), weg = new THREE.EllipseCurve(0, 0, 4.75, 6.1), q = weg.getPoints(160).map(p => new THREE.Vector3(p.x, p.y, 0));
+  const band = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q.slice(0, -1), true), 260, .022, 6, true), new THREE.MeshBasicMaterial({ color: BERNSTEIN, transparent: true, opacity: .45, depthWrite: false })); g.add(band);
+  const sg = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(sp, 3)), punkt = leinwand(64, c => { const v = c.createRadialGradient(32, 32, 0, 32, 32, 32); v.addColorStop(0, 'rgba(255,246,225,1)'); v.addColorStop(.3, 'rgba(255,190,105,.6)'); v.addColorStop(1, 'rgba(255,140,40,0)'); c.fillStyle = v; c.fillRect(0, 0, 64, 64); });
+  const lichter = new THREE.Points(sg, new THREE.PointsMaterial({ map: punkt, size: .46, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); lichter.frustumCulled = false; g.add(lichter); g.rotation.y = -.5;
+  g.userData.lauf = t => { for (let i = 0; i < n; i++) { const a = Math.PI / 2 - t * .55 - Math.floor(i / 26) * Math.PI * 2 / 9 + (i % 26) * .011; sp[i * 3] = Math.cos(a) * 4.75; sp[i * 3 + 1] = Math.sin(a) * 6.1; sp[i * 3 + 2] = 0; } sg.attributes.position.needsUpdate = true; };
+  g.userData.lauf(0); return g;
+}
+
 export function sockel() {
   const g = platte(7, .26, '#1a1513', (c, n) => {
     c.fillStyle = '#16110f'; c.fillRect(0, 0, n, n); bahnen(c, n, 190, 'rgba(255,179,92,.22)', 2.5); c.fillStyle = '#d99a4e';
@@ -194,9 +223,9 @@ export function starten(kasten, schritte, still) {
   const chip = new THREE.Group(); szene.add(chip);
 
   // von oben nach unten; 'zu' ist der Platz im geschlossenen Chip, 'flach' die gestauchte Hoehe darin
-  const s = [deckel(), suchwege(), archiv(), auswahl(), stimmung(), synapsen(), sockel()];
-  const zu = [.62, .44, .36, .28, .2, .12, 0], flach = [1, .3, .3, .4, .3, .06, 1], STUFE = 1.18;
-  s.forEach(g => { chip.add(g); g.traverse(o => { if (o.material) { o.userData.deckung = o.material.opacity; o.userData.tief = o.material.depthWrite; o.userData.klar = o.material.transparent; } }); });
+  const s = [deckel(), suchwege(), archiv(), auswahl(), stimmung(), synapsen(), fachleute(), sockel()], ring = kreis(), OBEN = s.length - 1; szene.add(ring);
+  const zu = [.7, .52, .44, .36, .28, .2, .12, 0], flach = [1, .3, .3, .4, .3, .06, .3, 1], STUFE = 1.18;
+  s.forEach(g => chip.add(g)); [...s, ring].forEach(g => { g.traverse(o => { if (o.material) { o.userData.deckung = o.material.opacity; o.userData.tief = o.material.depthWrite; o.userData.klar = o.material.transparent; } }); });
   const decken = (g, a) => { g.visible = a > .015; if (g.visible) g.traverse(o => { if (o.material) { const klar = o.userData.klar || a < .995; if (o.material.transparent !== klar) { o.material.transparent = klar; o.material.needsUpdate = true; } o.material.opacity = o.userData.deckung * a; o.material.depthWrite = o.userData.tief && a > .6; } }); };
 
   let sicht = false, wo = -1, letzte = 0, uhr = 0, lief = 0;
@@ -210,23 +239,23 @@ export function starten(kasten, schritte, still) {
   }
   const ziel = new THREE.Vector3();
   function stellen(x) {   // 0 = geschlossen, 1 = ganz zerlegt, dann eine Schicht nach der anderen
-    const voll = Math.floor(x), f = voll + glatt(.18, .82, x - voll), auf = glatt(0, 1, f), nah = glatt(1, 2, f), aktiv = Math.max(0, f - 1);
+    const voll = Math.floor(x), f = voll + glatt(.18, .82, x - voll), rund = glatt(OBEN + 1, OBEN + 2, f), auf = glatt(0, 1, f), nah = glatt(1, 2, f) * (1 - rund), aktiv = Math.min(OBEN, Math.max(0, f - 1));   // am Schluss steht wieder alles da, und der Kreis laeuft
     s.forEach((g, i) => {
-      const vorbei = i < 6 ? glatt(i + .05, i + .95, aktiv) : 0;
-      g.position.y = misch(zu[i], (6 - i) * STUFE, auf) + vorbei * 3.2; g.scale.y = misch(flach[i], i === 5 ? misch(.5, 1, glatt(4.2, 4.95, aktiv)) : 1, auf);
+      const vorbei = i < OBEN ? glatt(i + .05, i + .95, aktiv) * (1 - rund) : 0;
+      g.position.y = misch(zu[i], (OBEN - i) * STUFE, auf) + vorbei * 3.2; g.scale.y = misch(flach[i], i === 5 ? misch(.5, 1, glatt(4.2, 4.95, aktiv)) : 1, auf);
       decken(g, (1 - vorbei) * misch(1, misch(.35, 1, 1 - glatt(.3, 1.7, Math.abs(i - aktiv))), nah));
     });
     const syn = glatt(4.3, 5, aktiv) * (1 - glatt(5.1, 5.9, aktiv)), ganz = auf * (1 - nah), breit = Math.max(1, 1.12 / kamera.aspect);
-    const weit = (misch(19.5, 17.5, nah) + ganz * 7 - syn * 6.6) * breit, hoch = misch(.62, .78, nah) - syn * .3 - ganz * .26;
-    ziel.y = misch(misch(.3, 3.6, auf), (6 - aktiv) * STUFE, nah) + syn * .75;
-    kamera.position.set(0, ziel.y + Math.sin(hoch) * weit, Math.cos(hoch) * weit); kamera.lookAt(ziel); chip.rotation.y = Math.PI / 4 + (f - 1) * .2;
+    const weit = (misch(19.5, 17.5, nah) + ganz * 9 + rund * 3.2 - syn * 6.6) * breit, hoch = misch(.62, .78, nah) - syn * .3 - ganz * .26;
+    ziel.y = misch(misch(.3, 4.2, auf), (OBEN - aktiv) * STUFE, nah) + syn * .75;
+    kamera.position.set(0, ziel.y + Math.sin(hoch) * weit, Math.cos(hoch) * weit); kamera.lookAt(ziel); chip.rotation.y = Math.PI / 4 + (f - 1) * .2 + rund * (Math.PI * 2 - 1.6); decken(ring, rund); ring.position.y = 4.2;
   }
   const zeichnen = () => { stellen(wo); bild.render(szene, kamera); };
   function malen(t) {
     if (!sicht) { lief = 0; return; }
     lief = requestAnimationFrame(malen); const echt = Math.min(.5, (t - letzte) / 1000 || 0), dt = Math.min(.05, echt), z = stelle(); letzte = t;
     const neu = wo < 0 || still() ? z : wo + (z - wo) * (1 - Math.exp(-echt * 7)); if (still() && uhr && Math.abs(neu - wo) < .0005) return; wo = neu;
-    if (!still() || !uhr) { uhr += dt || .016; s.forEach(g => { if (g.visible && g.userData.lauf) g.userData.lauf(uhr, dt || .016); }); }
+    if (!still() || !uhr) { uhr += dt || .016; [...s, ring].forEach(g => { if (g.visible && g.userData.lauf) g.userData.lauf(uhr, dt || .016); }); }
     zeichnen();
   }
   new ResizeObserver(() => { groesse(); if (wo >= 0) zeichnen(); }).observe(kasten); groesse();

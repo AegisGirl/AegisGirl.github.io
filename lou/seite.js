@@ -49,7 +49,7 @@
   stunden.forEach(li => uhr.observe(li));
 
   // Kopf, Chip und Koerper in 3D. Jedes Bild wird erst geladen, wenn man in die Naehe kommt; ohne 3D bleiben die Texte.
-  const bauen = { kopf: () => import('./zerlegt.js?v=6').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=6').then(m => m.koerper), flux: () => import('./zerlegt.js?v=6').then(m => m.flux), chip: () => import('./chip.js?v=5').then(m => m.starten), platine: () => import('./platine.js?v=1').then(m => m.starten), messung: () => import('./messung.js?v=2').then(m => m.starten) };
+  const bauen = { kopf: () => import('./zerlegt.js?v=6').then(m => m.kopf), koerper: () => import('./zerlegt.js?v=6').then(m => m.koerper), flux: () => import('./zerlegt.js?v=6').then(m => m.flux), chip: () => import('./chip.js?v=7').then(m => m.starten), platine: () => import('./platine.js?v=2').then(m => m.starten), messung: () => import('./messung.js?v=2').then(m => m.starten) };
   document.querySelectorAll('[data-baut]').forEach(kasten => {
     const schritte = [...kasten.parentElement.querySelectorAll('.schichten li')];
     const lese = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) schritte.forEach(li => li.classList.toggle('da', li === x.target)); }),
@@ -76,18 +76,29 @@
   // Gefuehle
   const gesicht = document.getElementById('gesicht'), launen = [...document.querySelectorAll('[data-laune]')];
   launen.forEach(b => b.addEventListener('click', () => {
-    const name = 'gesicht-' + b.dataset.laune;
+    const name = 'lou-anubis-' + b.dataset.laune;
     launen.forEach(x => x.setAttribute('aria-pressed', x === b));
     let neu = gesicht.querySelector('[data-film="' + name + '"]');
     if (!neu) { neu = film(name); gesicht.append(neu); blick.observe(neu); neu.offsetWidth; }
     gesicht.querySelectorAll('video').forEach(v => { v.classList.toggle('da', v === neu); v.setAttribute('aria-hidden', v !== neu); });
-    neu.setAttribute('aria-label', (EN ? 'Lou\'s face, ' : 'Lous Gesicht, ') + b.textContent);
+    neu.setAttribute('aria-label', (EN ? 'Lou, ' : 'Lou, ') + b.textContent);
     alle();
   }));
 
   // Kopfzeile bekommt einen Grund, sobald man unter Lous Bild ist
   const kopf = document.querySelector('header');
   new IntersectionObserver(e => kopf.classList.toggle('fest', !e[0].isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(document.getElementById('oben'));
+
+  // Musik: nur auf Knopfdruck, geladen wird sie erst dann. Beim Wechsel in einen anderen Tab macht sie Pause.
+  const musik = document.getElementById('musik'); let klang = null, will = false, blende = 0;
+  function laut(ziel) { clearInterval(blende); blende = setInterval(() => { const d = ziel - klang.volume; if (Math.abs(d) < .03) { klang.volume = ziel; clearInterval(blende); if (!ziel) klang.pause(); } else klang.volume += Math.sign(d) * .03; }, 40); }
+  function musikzeigen() { musik.setAttribute('aria-pressed', will); musik.querySelector('span').textContent = EN ? (will ? 'Stop music' : 'Play music') : (will ? 'Musik aus' : 'Musik an'); }
+  musik.addEventListener('click', () => {
+    will = !will; musikzeigen();
+    if (!klang) { klang = new Audio('klang/bergkoenig.mp4'); klang.loop = true; klang.volume = 0; }
+    if (will) klang.play().then(() => laut(.7)).catch(() => { will = false; musikzeigen(); }); else laut(0);
+  });
+  document.addEventListener('visibilitychange', () => { if (klang && will) { if (document.hidden) { clearInterval(blende); klang.pause(); } else klang.play().then(() => laut(.7)).catch(() => {}); } });
 
   function zeigen() { knopf.setAttribute('aria-pressed', still); knopf.textContent = EN ? (still ? 'Start motion' : 'Pause motion') : (still ? 'Bewegung starten' : 'Bewegung anhalten'); alle(); }
   knopf.addEventListener('click', () => { still = !still; zeigen(); });
